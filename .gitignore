@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Node modules (if you add any build tools later)
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

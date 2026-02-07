@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Performance Optimization Demo</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Database View Performance Demo</h1>
+            <p class="subtitle">Comparing Full Recalculation vs. Incremental Updates</p>
+        </header>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <h2>Controls</h2>
+            <div class="controls-grid">
+                <div class="control-group">
+                    <label for="meter-select">Select Meter:</label>
+                    <select id="meter-select">
+                        <option value="Meter-101">Meter-101</option>
+                        <option value="Meter-202">Meter-202</option>
+                        <option value="Meter-303">Meter-303</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="start-date">Start Date:</label>
+                    <input type="date" id="start-date" value="2026-01-01">
+                </div>
+
+                <div class="control-group">
+                    <label for="end-date">End Date:</label>
+                    <input type="date" id="end-date" value="2026-01-31">
+                </div>
+
+                <div class="control-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="simulation-mode">
+                        Simulate Full Recalculation (slow)
+                    </label>
+                    <small class="help-text">Unchecked = Incremental Update (fast)</small>
+                </div>
+
+                <div class="control-group">
+                    <button id="load-data-btn" class="primary-btn">Load Data</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance Results Section -->
+        <section class="results-section">
+            <h2>Performance Results</h2>
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-label">Response Time</div>
+                    <div class="result-value" id="response-time">-</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Records Returned</div>
+                    <div class="result-value" id="record-count">-</div>
+                </div>
+                <div class="result-card">
+                    <div class="result-label">Status</div>
+                    <div class="result-value" id="status">-</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section class="chart-section">
+            <h2>Data Visualization</h2>
+            <div class="chart-container">
+                <canvas id="data-chart"></canvas>
+            </div>
+        </section>
+
+        <!-- AI Assistant Section -->
+        <section class="ai-section">
+            <h2>AI Performance Assistant</h2>
+            <div class="ai-panel">
+                <div class="ai-icon">🤖</div>
+                <div class="ai-content">
+                    <h3>Analysis</h3>
+                    <p id="ai-explanation">Click "Load Data" to see performance analysis...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Run History Section -->
+        <section class="history-section">
+            <h2>Experiment Log</h2>
+            <div class="history-controls">
+                <button id="clear-history-btn" class="secondary-btn">Clear History</button>
+            </div>
+            <div class="history-container">
+                <table id="history-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Meter</th>
+                            <th>Mode</th>
+                            <th>Response Time (ms)</th>
+                            <th>Records</th>
+                            <th>Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr class="empty-state">
+                            <td colspan="6">No experiments run yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Educational Info Section -->
+        <section class="info-section">
+            <h2>About This Demo</h2>
+            <div class="info-content">
+                <h3>What This Demonstrates</h3>
+                <p>This prototype simulates the performance difference between two database query strategies:</p>
+                <ul>
+                    <li><strong>Full Recalculation:</strong> The database view is completely regenerated for each query, scanning all historical data.</li>
+                    <li><strong>Incremental Update:</strong> Only new/changed data is processed, with pre-computed aggregates stored and updated incrementally.</li>
+                </ul>
+                
+                <h3>Real-World Impact</h3>
+                <p>In production systems with millions of meter readings:</p>
+                <ul>
+                    <li>Full recalculation can take 2-10+ seconds</li>
+                    <li>Incremental updates typically complete in &lt;100ms</li>
+                    <li>Sub-second response times are critical for user experience</li>
+                    <li>Background jobs can pre-aggregate data to enable fast queries</li>
+                </ul>
+
+                <h3>Technical Approach</h3>
+                <p>This demo uses:</p>
+                <ul>
+                    <li>Mock JSON API responses (simulating database queries)</li>
+                    <li>Performance.now() API for accurate timing</li>
+                    <li>Chart.js for visualization</li>
+                    <li>Simulated delays to represent real database load</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
